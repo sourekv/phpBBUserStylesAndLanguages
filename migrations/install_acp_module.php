@@ -5,13 +5,26 @@
 
 namespace sourekv\userstylesandlanguages\migrations;
 
+/**
+ * Adds the ACP module.
+ */
 class install_acp_module extends \phpbb\db\migration\migration
 {
+	/**
+	 * Migrations required first.
+	 *
+	 * @return array
+	 */
 	public static function depends_on()
 	{
 		return array('\phpbb\db\migration\data\v330\v330');
 	}
 
+	/**
+	 * Add the module to Users and Groups.
+	 *
+	 * @return array
+	 */
 	public function update_data()
 	{
 		return array(

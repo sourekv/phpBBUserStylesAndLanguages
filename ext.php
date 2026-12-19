@@ -7,8 +7,16 @@
 
 namespace sourekv\userstylesandlanguages;
 
+/**
+ * Extension base class.
+ */
 class ext extends \phpbb\extension\base
 {
+	/**
+	 * Require phpBB 3.3.
+	 *
+	 * @return bool
+	 */
 	public function is_enableable()
 	{
 		return phpbb_version_compare(PHPBB_VERSION, '3.3.0', '>=') && phpbb_version_compare(PHPBB_VERSION, '4.0.0-dev', '<');

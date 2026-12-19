@@ -33,7 +33,9 @@
 				<option value="{{ key }}"{% if key == SORT_KEY %} selected="selected"{% endif %}>{{ lang(label) }}</option>
 				{% endfor %}
 			</select>
-			<select name="sd" title="{{ lang('ACP_USAL_SORT') }}">
+		</label>
+		<label for="sd">
+			<select name="sd" id="sd" title="{{ lang('ACP_USAL_SORT') }}">
 				<option value="a">{{ lang('ACP_USAL_ASC') }}</option>
 				<option value="d"{% if SORT_DIR == 'd' %} selected="selected"{% endif %}>{{ lang('ACP_USAL_DESC') }}</option>
 			</select>

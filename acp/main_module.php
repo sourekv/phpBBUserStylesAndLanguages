@@ -5,12 +5,22 @@
 
 namespace sourekv\userstylesandlanguages\acp;
 
+/**
+ * ACP module listing the style and language of each user.
+ */
 class main_module
 {
 	public $u_action;
 	public $tpl_name;
 	public $page_title;
 
+	/**
+	 * Show the filtered and sorted list of users.
+	 *
+	 * @param string $id Module id
+	 * @param string $mode Module mode
+	 * @return void
+	 */
 	public function main($id, $mode)
 	{
 		global $config, $db, $phpbb_admin_path, $phpbb_container, $phpEx, $request, $template, $user;
@@ -24,17 +34,18 @@ class main_module
 		$sort_dir = ($request->variable('sd', 'a') === 'd') ? 'd' : 'a';
 		$start = max(0, $request->variable('start', 0));
 		$per_page = 50;
+		$cache_ttl = 3600;
 
 		$styles = $languages = array();
 
-		$result = $db->sql_query('SELECT style_id, style_name FROM ' . STYLES_TABLE . ' ORDER BY style_name');
+		$result = $db->sql_query('SELECT style_id, style_name FROM ' . STYLES_TABLE . ' ORDER BY style_name', $cache_ttl);
 		while ($row = $db->sql_fetchrow($result))
 		{
 			$styles[(int) $row['style_id']] = $row['style_name'];
 		}
 		$db->sql_freeresult($result);
 
-		$result = $db->sql_query('SELECT lang_iso, lang_local_name FROM ' . LANG_TABLE . ' ORDER BY lang_english_name');
+		$result = $db->sql_query('SELECT lang_iso, lang_local_name FROM ' . LANG_TABLE . ' ORDER BY lang_english_name', $cache_ttl);
 		while ($row = $db->sql_fetchrow($result))
 		{
 			$languages[$row['lang_iso']] = $row['lang_local_name'];

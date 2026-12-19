@@ -5,8 +5,16 @@
 
 namespace sourekv\userstylesandlanguages\acp;
 
+/**
+ * ACP module information.
+ */
 class main_info
 {
+	/**
+	 * Module definition.
+	 *
+	 * @return array
+	 */
 	public function module()
 	{
 		return array(
