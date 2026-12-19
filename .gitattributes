@@ -6,4 +6,5 @@
 .gitattributes export-ignore
 .gitignore export-ignore
 /release-notes export-ignore
+/version.json export-ignore
 /screenshots export-ignore
