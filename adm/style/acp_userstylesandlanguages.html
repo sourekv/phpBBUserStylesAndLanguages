@@ -1,0 +1,76 @@
+{% include 'overall_header.html' %}
+
+<a id="maincontent"></a>
+
+<h1>{{ lang('ACP_USAL_TITLE') }}</h1>
+<p>{{ lang('ACP_USAL_EXPLAIN') }}</p>
+
+{% if S_STYLE_FORCED %}
+<div class="errorbox"><p>{{ lang('ACP_USAL_STYLE_FORCED') }}</p></div>
+{% endif %}
+
+<form method="post" action="{{ U_ACTION }}">
+	<fieldset class="display-options">
+		<label for="style_id">{{ lang('ACP_USAL_STYLE') }}:
+			<select name="style_id" id="style_id">
+				<option value="0">{{ lang('ACP_USAL_ALL') }}</option>
+				{% for style in styles %}
+				<option value="{{ style.VALUE }}"{% if style.S_SELECTED %} selected="selected"{% endif %}>{{ style.NAME }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<label for="lang_iso">{{ lang('ACP_USAL_LANGUAGE') }}:
+			<select name="lang_iso" id="lang_iso">
+				<option value="">{{ lang('ACP_USAL_ALL') }}</option>
+				{% for language in languages %}
+				<option value="{{ language.VALUE }}"{% if language.S_SELECTED %} selected="selected"{% endif %}>{{ language.NAME }}</option>
+				{% endfor %}
+			</select>
+		</label>
+		<label for="sk">{{ lang('ACP_USAL_SORT') }}:
+			<select name="sk" id="sk">
+				{% for key, label in {'n': 'ACP_USAL_USER', 's': 'ACP_USAL_STYLE', 'l': 'ACP_USAL_LANGUAGE', 'v': 'ACP_USAL_LAST_VISIT'} %}
+				<option value="{{ key }}"{% if key == SORT_KEY %} selected="selected"{% endif %}>{{ lang(label) }}</option>
+				{% endfor %}
+			</select>
+			<select name="sd" title="{{ lang('ACP_USAL_SORT') }}">
+				<option value="a">{{ lang('ACP_USAL_ASC') }}</option>
+				<option value="d"{% if SORT_DIR == 'd' %} selected="selected"{% endif %}>{{ lang('ACP_USAL_DESC') }}</option>
+			</select>
+		</label>
+		<input class="button2" type="submit" name="filter" value="{{ lang('GO') }}" />
+	</fieldset>
+</form>
+
+<p>{{ lang('ACP_USAL_TOTAL') }}: <strong>{{ TOTAL }}</strong></p>
+
+<table class="table1 zebra-table">
+	<thead>
+		<tr>
+			<th>{{ lang('ACP_USAL_USER') }}</th>
+			<th>{{ lang('ACP_USAL_STYLE') }}</th>
+			<th>{{ lang('ACP_USAL_LANGUAGE') }}</th>
+			<th>{{ lang('ACP_USAL_LAST_VISIT') }}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for row in users %}
+		<tr>
+			<td><a href="{{ row.U_USER }}"{% if row.COLOUR %} style="color: {{ row.COLOUR }}; font-weight: bold;"{% endif %}>{{ row.USERNAME }}</a></td>
+			<td>{{ row.STYLE }}</td>
+			<td>{{ row.LANGUAGE }}</td>
+			<td>{{ row.LAST_VISIT }}</td>
+		</tr>
+		{% else %}
+		<tr>
+			<td colspan="4" style="text-align: center;">{{ lang('ACP_USAL_NONE') }}</td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+
+<div class="pagination">
+	{% include 'pagination.html' %}
+</div>
+
+{% include 'overall_footer.html' %}
