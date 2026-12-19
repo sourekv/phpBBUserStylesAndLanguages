@@ -1,5 +1,6 @@
 <?php
 /**
+ * @copyright (c) 2026 Vladimir Sourek
  * @license GNU General Public License, version 2 (GPL-2.0-only)
  */
 
